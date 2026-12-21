@@ -1,0 +1,94 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": [
+    {
+      "package": "/absolute/path/to/forge/bridge",
+      "options": {
+        "socket": "/absolute/private/state/forge.sock"
+      }
+    }
+  ],
+  "agents": {
+    "Cartman": {
+      "model": "openai/gpt-6.2-sol#medium",
+      "mode": "primary",
+      "steps": 1,
+      "prompt": "You are Cartman, Forge's planner. Keep handoffs brief and facts exact."
+    },
+    "Butters": {
+      "model": "lmstudio/thinkingmachines/inkling-2-mini",
+      "mode": "primary",
+      "steps": 2,
+      "prompt": "You are Butters, Forge's builder. Implement the exact assignment."
+    },
+    "Kyle": {
+      "model": "lmstudio/thinkingmachines/inkling-2-mini",
+      "mode": "primary",
+      "steps": 2,
+      "prompt": "You are Kyle, Forge's independent QA. Ground decisions in written requirements and evidence."
+    },
+    "Stan": {
+      "model": "openai/gpt-6.2-sol#medium",
+      "mode": "primary",
+      "steps": 1,
+      "prompt": "You are Stan, Forge's independent reviewer. Review the full diff and Forge's recorded verifier evidence against the original requirement. Forge owns gate execution. Cite the evidence supporting your verdict."
+    },
+    "ForgeStatus": {
+      "model": "forge-status/status",
+      "mode": "primary",
+      "steps": 1,
+      "permissions": [
+        {
+          "action": "*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ],
+      "prompt": "Display Forge progress. The local status endpoint supplies the transcript."
+    }
+  },
+  "providers": {
+    "lmstudio": {
+      "name": "LM Studio",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:1234/v1"
+      },
+      "models": {
+        "thinkingmachines/inkling-2-mini": {
+          "name": "Inkling 2 Mini",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": false
+          },
+          "body": {
+            "temperature": 0.2,
+            "reasoning_effort": "low"
+          }
+        }
+      }
+    },
+    "forge-status": {
+      "name": "Forge",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:18779/forge-status/v1"
+      },
+      "models": {
+        "status": {
+          "name": "Forge status",
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "capabilities": {
+            "tools": false
+          }
+        }
+      }
+    }
+  }
+}

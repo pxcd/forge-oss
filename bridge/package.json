@@ -1,0 +1,7 @@
+{
+  "name": "forge-opencode-bridge",
+  "version": "0.1.0",
+  "type": "module",
+  "exports": { ".": "./index.js" },
+  "private": true
+}

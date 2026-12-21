@@ -1,0 +1,10 @@
+{
+  "opencode": "http://127.0.0.1:18779",
+  "projects": {
+    "/absolute/path/to/disposable-synthetic-repo": {
+      "file": "example.py",
+      "verify": ["/opt/homebrew/bin/python3.12", "-m", "unittest", "discover"],
+      "synthetic_cloud_ok": true
+    }
+  }
+}
